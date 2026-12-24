@@ -185,19 +185,6 @@ Flickport is not affiliated with any game publisher. Game names and logos belong
 
 The code is available under the [MIT License](./LICENSE). It does not cover the 3D models, game logos and images made from them. See [NOTICE.md](./NOTICE.md).
 
-## Contributors
-
-These people wrote code for Flickport. Thank you!
-
-<table>
-  <tr>
-    <td align="center" width="120">
-      <a href="https://github.com/CorneiZeR"><img src="https://github.com/CorneiZeR.png?size=128" width="64" height="64" alt="CorneiZeR"><br><b>CorneiZeR</b></a>
-    </td>
-    <td>Extended the scope multiplier in THE FINALS (<a href="https://github.com/OpalkoTree/flickport/pull/8">#8</a>), added its controller aiming settings (<a href="https://github.com/OpalkoTree/flickport/pull/9">#9</a>), and set up pull request checks and the guide for contributors (<a href="https://github.com/OpalkoTree/flickport/pull/7">#7</a>).</td>
-  </tr>
-</table>
-
 ## Volunteers
 
 These people test Flickport for free, purely out of enthusiasm. Thank you!
