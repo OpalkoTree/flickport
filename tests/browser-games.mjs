@@ -85,7 +85,7 @@ try {
       'Controls.Mouse.FocalLengthSensitivityScaling': 'true',
     })
   const upload = (name, buffer) => ({ name, mimeType: 'application/octet-stream', buffer })
-  await page.goto(base + 'de/?from=cs2&to=val')
+  await page.goto(base + 'de/?from=apex&to=val')
   await get('#result').waitFor()
   assert.equal(await get('[data-load]').count(), 0)
   await page.goto(base + 'de/?from=finals&to=val')

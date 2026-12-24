@@ -77,6 +77,8 @@ try {
   await slow.goto(base + 'controller/?from=mw4&to=bf6')
   await slow.waitForFunction(() => document.querySelector('#swapKey').textContent === 'LB / RB')
   assert.match(await slow.locator('#report').getAttribute('href'), /\/issues\/new\/choose$/)
+  // The range loads only when it is close to the screen.
+  await slow.locator('#field').scrollIntoViewIfNeeded()
   await slow.locator('#start').click()
   await slow.locator('#field.running').waitFor()
   const seconds = async () => parseFloat((await slow.locator('#turn').innerText()).replace(/^\D+/, ''))

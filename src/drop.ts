@@ -1,5 +1,5 @@
 // Deep enough for the settings file when the whole folder of the game is dropped.
-const depth = 4
+const depth = 5
 
 async function walk(entry: FileSystemEntry, level: number): Promise<File[]> {
   if (entry.isFile)
