@@ -41,6 +41,8 @@ import { address, kind, lang, openLanguage, t } from './i18n'
 import { kindAt, langKey, type Kind, type Lang } from './i18n/langs'
 import { gameOf } from './slugs'
 import { play } from './sound'
+import { gameFiles, type Loaded } from './import'
+import { collect } from './drop'
 import { readLink, writeLink } from './link'
 import type { createRange } from './range'
 
@@ -725,6 +727,91 @@ function pick(side: (typeof sides)[number]) {
     share()
   }
 }
+function applyLoaded({ sens, y, profile: values, check }: Loaded) {
+  const data = pair()
+  if (sens !== undefined) data.sens = sens
+  if (y !== undefined) data.y = y
+  // Own mouse measurements belong to one field of view.
+  if (values.fov !== undefined && values.fov !== data.from.fov) data.from.measured = false
+  Object.assign(data.from, values)
+  if (mode === 'pad') data.to.auto = true
+  render()
+  reset()
+  if (check.length) dialog(t.load.title, `<p>${t.load.check}</p><p>${check.join('<br>')}</p>`)
+  else {
+    modal.close()
+    notify(t.load.done)
+  }
+}
+function loadDialog() {
+  const { folder, inside, owner, read } = gameFiles(pair().from.id, mode)!
+  dialog(
+    t.load.title,
+    `<p>${t.load.how}</p>
+    <div class="input path"><code>${folder}</code><button id="copyPath" class="copy" aria-label="${t.copy}" title="${t.copy}">${icon('Copy', 17)}</button></div>
+    ${inside ? `<p>${t.load.inside(`<code>${inside}</code>`)}${inside.startsWith('ID') ? ' ' + t.load.account : ''}</p>` : ''}
+    ${folder.includes('Documents') ? `<p>${t.load.documents}</p>` : ''}
+    <div class="drop" id="drop"><label class="primary">${t.load.choose}<input id="files" type="file" multiple></label><span>${t.load.drop}</span></div>
+    <div id="found" role="status"></div>
+    <p>${t.load.local}</p>`,
+  )
+  $('copyPath').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(folder)
+      $('copyPath').innerHTML = icon('Check', 17)
+    } catch {
+      notify(t.copyFailed(folder))
+    }
+  }
+  const show = async (files: File[]) => {
+    const box = $('found')
+    const found: { file: File; store: string; loaded: Loaded }[] = []
+    for (const file of files) {
+      const store = owner(file.name)
+      // Real files take about 20 KB.
+      if (!store || file.size > 5e6) continue
+      const loaded = await file.arrayBuffer().then(
+        (data) => read(data, mode),
+        () => null,
+      )
+      if (loaded) found.push({ file, store, loaded })
+    }
+    if (!box.isConnected) return
+    found.sort((a, b) => b.file.lastModified - a.file.lastModified)
+    // Games keep copies. There is nothing to choose between when they say the same.
+    const [first, ...rest] = found.map(({ loaded }) => JSON.stringify(loaded))
+    if (first && rest.every((other) => other === first)) {
+      applyLoaded(found[0].loaded)
+      return
+    }
+    const time = new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeStyle: 'short' })
+    box.innerHTML = found.length
+      ? `<h3>${t.load.which}</h3>` +
+        found
+          .map(
+            ({ file, store, loaded: { sens, y } }, i) =>
+              `<button data-found="${i}"><b>${store}</b><span>${sens === undefined ? file.name : `${t.sens}: ${y === undefined ? sens : sens + ' / ' + y}`}</span><small>${time.format(file.lastModified)}</small></button>`,
+          )
+          .join('')
+      : `<p>${t.load.none}</p>`
+    box.onclick = (e) => {
+      const button = (e.target as Element).closest<HTMLElement>('[data-found]')
+      if (button) applyLoaded(found[Number(button.dataset.found)].loaded)
+    }
+  }
+  $('files').onchange = (e) => void show(Array.from((e.target as HTMLInputElement).files ?? []))
+  const drop = $('drop')
+  drop.ondragover = (e) => {
+    e.preventDefault()
+    drop.classList.add('over')
+  }
+  drop.ondragleave = () => drop.classList.remove('over')
+  drop.ondrop = (e) => {
+    e.preventDefault()
+    drop.classList.remove('over')
+    if (e.dataTransfer) void collect(e.dataTransfer).then(show)
+  }
+}
 for (const side of sides) {
   const el = $(side)
   el.onclick = async (e) => {
@@ -738,6 +825,7 @@ for (const side of sides) {
       pair().to.auto = true
       render()
     }
+    if (button.dataset.load !== undefined) loadDialog()
     if (button.dataset.pick) pick(side)
     if (button.dataset.advanced) {
       advanced[side] = !advanced[side]

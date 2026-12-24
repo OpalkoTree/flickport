@@ -96,6 +96,37 @@ Black Ops 7 keeps them in `<account>\g.p.cod25.1.0.l.txt0` under `%LOCALAPPDATA%
 
 The site takes them as defaults. [EA](https://help.ea.com/en/articles/battlefield/battlefield-6/pc-and-controller-settings-guide/) recommends the same 178 and 56, and [MP1st](https://mp1st.com/news/battlefield-6-best-settings-consoles-pc-controllers) names 178 as the default. The deadzones come from these files alone. `JoystickSensitivity` is 1.75, and its relation to the menu is not known. The older titles keep 133: `SoldierUniformAimingCoefficient` in a Battlefield 4 file is 1.333333.
 
+## Settings files
+
+A browser cannot open a folder by itself, so the visitor picks the files. Chrome also refuses folder access to AppData through its file system API, while ordinary file selection works.
+
+**THE FINALS**, PC, checked in December 2026 on one computer with both versions installed:
+
+- Both versions write to `%LOCALAPPDATA%\Discovery\Saved\SaveGames`. Steam uses `EmbarkOptionSaveGame.sav`, the Xbox app version `EmbarkOptionSaveGame_<account number>.sav`. Files ending in `_PreUpgrade` are older copies.
+- The format is an Unreal save (`GVAS`) with one map from `GameplayOption.*` names to text.
+- Mouse and controller sensitivity, boost, deadzone and field of view are stored as plain numbers. Zoom sensitivity is a share: 1.5 is 150%.
+- The controller keeps its own zoom sensitivities, boosts while aiming and focal length scaling. The ramp-up time while aiming is spelled `ZoomLookBoostTIme` in the file.
+- `LookAcceleration` was 0 in every file, so the unit of other values is not known and the site asks to check it.
+- `GameUserSettings.ini` in `Saved\Config\WindowsClient` and `WinGDKClient` holds only graphics settings.
+
+**Other games**, PC, checked in December 2026 on one computer. `<ID>` is the account number:
+
+| Game                 | File                                                                                                                | What it holds                                                                                          |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Black Ops 7          | `%LOCALAPPDATA%\Activision\Call of Duty\players\<ID>\g.p.cod25.1.0.l.txt0` and a second copy `txt1`                 | mouse and aiming, no stick settings                                                                    |
+| Black Ops 6          | `Documents\Call of Duty\players\<ID>\g.p.1.0.l.txt0` and `txt1`                                                     | the same                                                                                               |
+| Modern Warfare III   | `Documents\Call of Duty\players\<ID>\gamerprofile.0.BASE.cst`, `gamerprofile.pc.0.BASE.cst` for a non-Steam account | the same                                                                                               |
+| Modern Warfare II    | `Documents\Call of Duty\players\<ID>\settings.3.local.cod22.cst`                                                    | the same                                                                                               |
+| Battlefield 6, Steam | `Documents\Battlefield 6\settings\steam\PROFSAVEbf6mp_profile`, and the older `PROFSAVE_profile`                    | everything, see the defaults above                                                                     |
+| Counter-Strike 2     | `Steam\userdata\<ID>\730\local\cfg\cs2_user_convars_0_slot0.vcfg`                                                   | `sensitivity`, `zoom_sensitivity_ratio`, `m_yaw`, `sensitivity_y_scale`                                |
+| Deadlock             | `Steam\userdata\<ID>\1422450\remote\user_convars.vcfg`                                                              | the same names. `m_yaw` is 0.022 here too, although the game turns twice as far                        |
+| Titanfall 2          | `Documents\Respawn\Titanfall2\local\settings.cfg`                                                                   | `mouse_sensitivity`, `mouse_sensitivity_zoomed`. The view is in `profile\profile.cfg` as `cl_fovScale` |
+| Overwatch            | `Documents\Overwatch\Settings\Settings_v0.ini`                                                                      | graphics only, no sensitivity                                                                          |
+
+- Warzone is read from the Black Ops 7 file, because both run from one application. This is an assumption: the file does not name the mode.
+- Windows can move Documents into OneDrive and translate the name.
+- The stick sensitivity of Battlefield 6 and the number of its response curves have no known relation to the menu, so the site asks to check them.
+
 ## Controller
 
 Speed at full stick deflection, degrees per second.

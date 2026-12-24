@@ -208,6 +208,21 @@ const en = {
     `${fire} shoots, ${aim} aims, ${change} switch the game.`,
   assist: 'Light aim assist',
   assistNote: 'The stick slows down slightly on a target. Turn it off to compare pure stick speed.',
+  load: {
+    title: 'Load from the game',
+    how: 'Copy this path. Press the button below, paste the path into the “File name” field and press Enter. Then select all files with Ctrl+A. The site picks the right ones.',
+    inside: (path: string) =>
+      `The files are in ${path} inside this folder. Open it first, or drop it here.`,
+    account: 'ID stands for a folder with a long number.',
+    documents: 'Not there? Windows may keep Documents inside OneDrive, under the name in your language.',
+    local: 'The files are read in your browser and are not sent anywhere.',
+    choose: 'Choose files',
+    drop: 'or drop the files or the whole folder here',
+    which: 'Which settings should be loaded?',
+    none: 'No settings of this game were found. Check that you picked files from the folder above.',
+    done: 'Settings loaded',
+    check: 'Settings loaded. These could not be carried over exactly, compare them with the game menu:',
+  },
   together: 'By gamers, for gamers.',
   togetherText:
     'Found a wrong number or a missing setting? Tell us in Issues and we will make it better together.',
